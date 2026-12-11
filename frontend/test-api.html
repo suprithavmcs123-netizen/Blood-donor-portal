@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BloodConnect API Test</title>
+</head>
+<body>
+    <h2>BloodConnect - Donor Registration Test</h2>
+
+    <button onclick="registerDonor()">Register Test Donor</button>
+
+    <pre id="result"></pre>
+
+    <script>
+        async function registerDonor() {
+            try {
+                const response = await fetch(
+    "http://127.0.0.1:5000/api/donors/register",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            name: "Test Donor",
+                            age: 25,
+                            bloodGroup: "O+",
+                            city: "Bengaluru",
+                            phone: "9999999999"
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                document.getElementById("result").textContent =
+                    JSON.stringify(data, null, 2);
+
+            } catch (error) {
+                document.getElementById("result").textContent =
+                    error.message;
+            }
+        }
+    </script>
+</body>
+</html>
